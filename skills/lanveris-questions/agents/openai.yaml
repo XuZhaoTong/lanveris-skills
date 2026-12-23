@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lanveris Handoff Questions"
+  short_description: "Ask about missing facts on a shared handoff"
+  default_prompt: "Use $lanveris-questions to finish this handoff and ask the sender about a missing fact if needed."
