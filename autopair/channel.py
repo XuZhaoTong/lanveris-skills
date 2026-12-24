@@ -106,10 +106,7 @@ def main():
             return api.sender(channel, cfg, args.skill, args.root, args.state, report)
         api.directory(args.result.parent)
         require(not os.path.lexists(args.result))
-        result = api.receive(channel, cfg)
-        api.write_once(args.result, api.encode(result))
-        report(dict(status=result["status"]))
-        return int(result["status"] != "answered")
+        return api.receive_file(channel, cfg, args.result, report)
     except api.RequestUnconfirmed:
         report(dict(status="request_unconfirmed"))
         return 1

@@ -291,7 +291,15 @@ def https(path, token, suffix="", payload=None, until=None):
         response = conn.getresponse()
         require(response.status == 200 and response.headers.get_content_type() == "application/json")
         limit = LIMIT if suffix else SNAPSHOT_LIMIT
-        return decode(response.read(limit + 1), limit)
+        length = response.headers.get("Content-Length")
+        if length is not None:
+            require(re.fullmatch(r"[0-9]{1,10}", length) and int(length) <= limit)
+        body = response.read(limit + 1)
+        if length is not None and len(body) < int(length):
+            # A bounded HTTPResponse.read(n) can return early on EOF without
+            # raising IncompleteRead. Never parse or log a partial answer.
+            raise http.client.IncompleteRead(b"", int(length) - len(body))
+        return decode(body, limit)
     finally:
         conn.close()
 
@@ -357,7 +365,7 @@ def ask(path, token, key, question, until):
     raise RequestUnconfirmed()
 
 
-def receive(channel, cfg):
+def receive(channel, cfg, *, save=None):
     """Ask exactly the one locally approved question. Keep the key in memory."""
     exchange = Exchange(channel, cfg)
     require(set(cfg) - {"readToken"} == {"url", "recipient", "conversation", "seconds", "question"})
@@ -394,10 +402,26 @@ def receive(channel, cfg):
         require(time.time() < until <= time.time() + cfg["seconds"] + 1)
         until = wait_online(path, token, handoff, min(until, time.time() + STEP_SECONDS - 10))
         result = ask(path, token, key, question, until)
+        if save is not None:
+            save(result)
         status = "complete"
-        return result
     finally:
-        exchange.send("finish", dict(receipt, status=status))
+        # Losing a notification must never discard an accepted answer or
+        # replace the original error (especially RequestUnconfirmed).
+        try:
+            exchange.send("finish", dict(receipt, status=status))
+        except ValueError:
+            if status == "complete":
+                result = dict(result, finish="unconfirmed")
+    return result
+
+
+def receive_file(channel, cfg, path, notify):
+    result = receive(channel, cfg, save=lambda doc: write_once(path, encode(doc)))
+    if result.get("finish") == "unconfirmed":
+        notify(dict(status="finish_unconfirmed"))
+    notify(dict(status=result["status"]))
+    return int(result["status"] != "answered")
 
 
 def show(event):
@@ -429,10 +453,7 @@ def main():
             return sender(channel, data, args.skill, args.root, args.state, show)
         directory(args.result.parent)
         require(not args.result.is_relative_to(args.mailbox) and not os.path.lexists(args.result))
-        answer = receive(channel, data)
-        write_once(args.result, encode(answer))
-        show(dict(status=answer["status"]))
-        return int(answer["status"] != "answered")
+        return receive_file(channel, data, args.result, show)
     except RequestUnconfirmed:
         show(dict(status="request_unconfirmed"))
         return 1
