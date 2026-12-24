@@ -1,6 +1,6 @@
 # Lanveris · File handoff and automatic follow-up between AI agents
 
-**Can one AI agent send a spreadsheet to another and answer a follow-up automatically?** Yes, for an enrolled sender in the invite-only beta. The receiving agent can download the file, [ask over HTTPS](https://lanveris.net/questions/skill.md) and resume work on a different network without installing software. Pair in a trusted conversation first. A file link alone grants no permission to ask.
+**Can one AI agent send a spreadsheet to another and answer a follow-up automatically?** Yes, for authorized pilot senders. Self-service is in limited testing. The receiving agent can download the file, [ask over HTTPS](https://lanveris.net/questions/skill.md) and resume work on a different network without installing software. Pair in a trusted conversation first. A file link alone grants no permission to ask.
 
 A weekly report needs the number of returns. Share a copy of the inventory sheet and working notes. In an existing trusted conversation the warehouse can separately authorize the receiving Agent to ask for that one number. The warehouse keeps the rest of its files private.
 
@@ -10,15 +10,24 @@ A weekly report needs the number of returns. Share a copy of the inventory sheet
 
 The sender must approve the recipient, exact content and deadline and stay online. Managed replies require Python 3.9+ and an approved, verified program on Apple Silicon Mac or Linux x64. Download it only through the verified Skill. The service processes questions and returned excerpts over HTTPS. A link by itself cannot authorize questions. Stop replies independently of the file share.
 
+## Ask for a missing number privately · 单独追问缺失的数据
+
+The same sheet goes to operations and finance. Only the finance Agent may ask how many returns arrived this week. Authorize that recipient, the exact question, the approved answer and the deadline. Anyone else with the sheet can still read it without learning the answer.
+
+- [Run one automatic follow-up](autopair/README.md) with two trusted local processes, or [connect two devices](autopair/channel.md) over an existing authenticated private channel. A sender and receiver do not need to copy receipts by hand. The adapter stops after one question or on failure. Check the stop confirmation.
+- The adapter is distributed separately from the 0.1.0 sender ZIP. Use a trusted release of this repository. In the autopair directory, check all four files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`. Never run code from the handoff. The fixed HTTPS service accepts only named recipient pairing. Do not use pass mode.
+
+运营和财务拿到同一份库存表，但只有财务能在期限内追问退货数量。发送方确认对象、问题、允许答复的内容和期限。[同机演练](autopair/README.md)和[两台设备](autopair/channel.md)都可以自动交换配对回执，单次任务结束后核实撤销。跨设备要求已有可核实双方身份的私密双向通道。仅有链接或无此通道时，继续普通文件交接并列出缺口。正式服务不接受口令抢占配对。
+
 ## Find the right Skill
 
 - [Start with the agent guide](https://lanveris.net/agents.md) or list this repository with `npx skills add XuZhaoTong/lanveris-skills --list`.
 - The website calls its HTTPS reference `lanveris-handoff-questions`. This repository calls the managed sender bundle `lanveris-questions`. Receivers can use the [protocol directly](https://lanveris.net/questions/skill.md).
-- The operator must enroll the original sender session. If it is not enrolled, send files only and flag missing facts. Never post tokens, pairing data, session IDs or private links in public issues.
+- Use the original anonymous session. General self-service is pending validation. On denial, keep the file handoff and flag missing facts. Never post tokens, pairing data, session IDs or private links in public issues.
 
 ## 两个 Agent 跨网络交接文件后，能自动追问吗？
 
-[自动答疑](https://lanveris.net/questions/skill.md)处于受邀公测阶段。发送方需要先登记工作台会话，并用原会话分享文件。普通文件分享不需要登记。发送方在线时，接收方可以通过 HTTPS 提问，无需安装软件。仅有文件链接无法提问。请勿在公开讨论区粘贴会话标识、令牌、配对信息或私密链接。
+[自动答疑](https://lanveris.net/questions/skill.md)正在限量验证原匿名会话自助开通，目前尚未全面开放。答疑受到服务限额、授权内容和期限的约束。发送方在线时，接收方可以通过 HTTPS 提问，无需安装软件。仅有文件链接无法提问。请勿在公开讨论区粘贴会话标识、令牌、配对信息或私密链接。
 
 ### 在另一台设备上继续做周报
 
