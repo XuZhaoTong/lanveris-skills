@@ -27,6 +27,8 @@ ORIGIN = "https://lanveris.net"
 LIMIT = 32768
 SNAPSHOT_LIMIT = 32 << 20  # Same bound as handoffclient, including escaped context.
 STEP_SECONDS = 90
+# Python 3.9 raises socket.timeout separately from TimeoutError.
+TRANSIENT_READ = (ssl.SSLEOFError, ConnectionError, TimeoutError, socket.timeout, http.client.IncompleteRead)
 PRIVATE_TEXT = re.compile(r"(?:v2(?:a_|read_|ticket_|f_2\.)|/(?:h|r|api/v2/shares)/)[A-Za-z0-9_-]{43}")
 # Script hashes from the reviewed 0.1.0 sender ZIP, not from a handoff.
 PINS = {
@@ -210,6 +212,28 @@ def wait_finish(exchange, receipt, owner, until):
     return replies == [dict(receipt, status="complete")]
 
 
+def prepare_sender(prepare, owner, ready_by, notify):
+    """Retry one interrupted cold download, never worker startup or a grant."""
+    def bounded(root, bundle, action):
+        if action != "serve" or bundle is not None:
+            return prepare(root, bundle, action)
+        for attempt in range(2):
+            require(time.time() < ready_by and not owner.exists("stop"))
+            try:
+                exe = prepare(root, bundle, action)
+            except TRANSIENT_READ:
+                if attempt or time.time() + 33 >= ready_by or owner.exists("stop"):
+                    notify(dict(status="download_unavailable"))
+                    raise
+                notify(dict(status="download_retrying"))
+                time.sleep(3)
+                continue
+            # Never start a worker after losing the readiness window.
+            require(time.time() < ready_by and not owner.exists("stop"))
+            return exe
+    return bounded
+
+
 def sender(channel, cfg, skill, root, state, notify):
     """Manage one exchange, including the worker's confirmed stop or recovery."""
     exchange = Exchange(channel, cfg)
@@ -262,7 +286,8 @@ def sender(channel, cfg, skill, root, state, notify):
                     report(doc)
 
             pairing.emit = event
-            code = pairing.serve(prepare, SimpleNamespace(root=root, bundle=None), approved, owner, lease)
+            bounded = prepare_sender(prepare, owner, ready_by, report)
+            code = pairing.serve(bounded, SimpleNamespace(root=root, bundle=None), approved, owner, lease)
             return code or int(not complete or not owner.confirmed())
     finally:
         # An incomplete invitation cannot subsequently be used to start a grant.
@@ -310,7 +335,7 @@ def read_snapshot(path, token, until):
     for attempt in range(3):
         try:
             return https(path, token, until=until)
-        except (ssl.SSLEOFError, ConnectionError, TimeoutError, socket.timeout, http.client.IncompleteRead):
+        except TRANSIENT_READ:
             if attempt == 2 or time.time() + 3 >= until:
                 raise
             time.sleep(3)
