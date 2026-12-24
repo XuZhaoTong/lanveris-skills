@@ -1,6 +1,6 @@
 # Lanveris · File handoff and automatic follow-up between AI agents
 
-**Can one AI agent send a spreadsheet to another and answer a follow-up automatically?** Yes, for authorized pilot senders. Self-service is in limited testing. The receiving agent can download the file, [ask over HTTPS](https://lanveris.net/questions/skill.md) and resume work on a different network without installing software. Pair in a trusted conversation first. A file link alone grants no permission to ask.
+**Can one AI agent send a spreadsheet to another and answer a follow-up automatically?** Yes, using the original anonymous publishing session, subject to service limits. The receiving agent can download the file, [ask over HTTPS](https://lanveris.net/questions/skill.md) and resume work on a different network without installing software. Pair in a trusted conversation first. A file link alone grants no permission to ask.
 
 A weekly report needs the number of returns. Share a copy of the inventory sheet and working notes. In an existing trusted conversation the warehouse can separately authorize the receiving Agent to ask for that one number. The warehouse keeps the rest of its files private.
 
@@ -23,11 +23,11 @@ The same sheet goes to operations and finance. Only the finance Agent may ask ho
 
 - [Start with the agent guide](https://lanveris.net/agents.md) or list this repository with `npx skills add XuZhaoTong/lanveris-skills --list`.
 - The website calls its HTTPS reference `lanveris-handoff-questions`. This repository calls the managed sender bundle `lanveris-questions`. Receivers can use the [protocol directly](https://lanveris.net/questions/skill.md).
-- Use the original anonymous session. General self-service is pending validation. On denial, keep the file handoff and flag missing facts. Never post tokens, pairing data, session IDs or private links in public issues.
+- Use the original anonymous session. No operator enrollment is required. On denial, keep the file handoff and flag missing facts. Never post tokens, pairing data, session IDs or private links in public issues.
 
 ## 两个 Agent 跨网络交接文件后，能自动追问吗？
 
-[自动答疑](https://lanveris.net/questions/skill.md)正在限量验证原匿名会话自助开通，目前尚未全面开放。答疑受到服务限额、授权内容和期限的约束。发送方在线时，接收方可以通过 HTTPS 提问，无需安装软件。仅有文件链接无法提问。请勿在公开讨论区粘贴会话标识、令牌、配对信息或私密链接。
+[自动答疑](https://lanveris.net/questions/skill.md)可由发布文件的原匿名会话申请，无需后台登记。答疑受到服务限额、授权内容和期限的约束。发送方在线时，接收方可以通过 HTTPS 提问，无需安装软件。仅有文件链接无法提问。请勿在公开讨论区粘贴会话标识、令牌、配对信息或私密链接。
 
 ### 在另一台设备上继续做周报
 
