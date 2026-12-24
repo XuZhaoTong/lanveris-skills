@@ -304,12 +304,23 @@ def https(path, token, suffix="", payload=None, until=None):
         conn.close()
 
 
+def read_snapshot(path, token, until):
+    """Only retry transport interruptions. Never bypass TLS verification."""
+    for attempt in range(3):
+        try:
+            return https(path, token, until=until)
+        except (ssl.SSLEOFError, ConnectionError, TimeoutError, http.client.IncompleteRead):
+            if attempt == 2 or time.time() + 3 >= until:
+                raise
+            time.sleep(3)
+
+
 def wait_online(path, token, handoff, until):
     for turn in range(4):
         if turn:
             require(time.time() + 3 < until)
             time.sleep(3)
-        current = https(path, token, until=until)
+        current = read_snapshot(path, token, until)
         require(current["handoffId"] == handoff)
         if "httpQuestions" in current:
             qa = current["httpQuestions"]
@@ -346,9 +357,9 @@ def ask(path, token, key, question, until):
                 reply = https(path, token, "/qa/result", query, until)
             else:
                 reply = https(path, token, "/qa/ask", dict(query, question=question), until)
-        except (ssl.SSLError, InterruptedError):
-            raise
-        except (OSError, http.client.IncompleteRead):
+        except (OSError, http.client.IncompleteRead) as exc:
+            if isinstance(exc, (ssl.SSLError, InterruptedError)) and not isinstance(exc, ssl.SSLEOFError):
+                raise
             retries += 1
             if retries > 2:
                 break
@@ -376,7 +387,7 @@ def receive(channel, cfg, *, save=None):
     path = "/api/v2/shares/" + match[1]
     token = cfg.get("readToken")
     check_content(question, token, match[1])
-    handoff = https(path, token)["handoffId"]
+    handoff = read_snapshot(path, token, time.time() + 45)["handoffId"]
     require(re.fullmatch(r"[A-Za-z0-9_-]{12,128}", handoff))
     offer = exchange.receive("offer", STEP_SECONDS)
     require(set(offer) - {"topic", "questions"} == {

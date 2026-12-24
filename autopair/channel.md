@@ -37,6 +37,6 @@ finally:
 ```
 
 4. The sequence is offer, receipt, ready, finish. The answer uses the original HTTPS API, never the pairing stream. At completion verify that the sender reports `revoked` or confirmed expiry. If unconfirmed, use the original Skill's status and revoke instructions and retain only the recovery state needed for that grant. Never infer success from a closed pipe. Do not start a replacement grant on uncertainty.
-5. The receiver checks the local result, validates units and finishes the authorized work. A paused or unconfirmed response leaves a gap. Remove temporary inputs and the private answer when no longer needed. Only delete the original file share or sign out with separate permission.
+5. The receiver checks the local result, validates units and finishes the authorized work. A `paused` or `request_unconfirmed` response leaves a gap. With `finish_unconfirmed` the CLI already saved the result. Check that file and verify the sender stopped without asking again. Remove temporary inputs and the private answer when no longer needed. Only delete the original file share or sign out with separate permission.
 
 两端需在各自的私有目录准备输入，身份由已验证的通道确认。配对通道只传邀请、回执、就绪和完成状态。授权答案通过 HTTPS 获取。接收方在本机核对结果后继续任务。发送方应确认停答成功。若未确认，保留必要的撤销状态并重试停答，不能擅自续期。停止答疑不会删除原文件。
