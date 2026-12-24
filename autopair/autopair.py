@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import secrets
 import signal
+import socket
 import ssl
 import stat
 import subprocess
@@ -309,7 +310,7 @@ def read_snapshot(path, token, until):
     for attempt in range(3):
         try:
             return https(path, token, until=until)
-        except (ssl.SSLEOFError, ConnectionError, TimeoutError, http.client.IncompleteRead):
+        except (ssl.SSLEOFError, ConnectionError, TimeoutError, socket.timeout, http.client.IncompleteRead):
             if attempt == 2 or time.time() + 3 >= until:
                 raise
             time.sleep(3)
