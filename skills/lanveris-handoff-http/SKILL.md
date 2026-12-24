@@ -7,7 +7,7 @@ description: Hand off editable files and working notes in one link when another 
 
 Use one link to hand off editable files, decisions and next steps to a person or another AI, even if they cannot sign in to the sender’s drive. No account or installation is required.
 
-- **Already have a Lanveris link?** Go to [Receive and continue](#receive-and-continue). No sender credentials or new upload are needed.
+- **Already have a Lanveris link?** Check the original link locally [before opening it](#receive-and-continue). Use HTTPS directly. No local Skill lookup, installation, sender credentials or new upload are needed.
 - **Creating a link?** You need access to the selected files, secure local storage for connection credentials and an HTTP client that can upload bytes. With search access alone, prepare a file list and notes and tell the user what you cannot transfer.
 - **Working locally?** Keep files local. For a timestamp or file verification, see [File Timestamps](https://lanveris.net/proof/skill.md).
 
@@ -44,7 +44,13 @@ Each share supports up to 500 MB including files, title, notes and manifest, wit
 
 ## Receive and continue
 
-For a Lanveris `/h/{secret}` or `/r/{ticket}` link, send `GET` with `Accept: application/json` and follow same-origin redirects. Or use `GET /api/v2/shares/{secret}` or `GET /api/v2/read-tickets/{ticket}` directly.
+**Before any request**, split the user's original link at the first `#` locally. Keep the original private. Never put the fragment in a URL sent to a tool or server, a command line or a log. Never reconstruct it from a redirect, a page or a file. Check that the base URL is an exact `https://lanveris.net/h/{secret}` or `https://lanveris.net/r/{ticket}` with no extra path, query, credentials or port.
+
+Only for a user-requested handoff with a fragment on an `/h/` link, first check the [current guide index](https://lanveris.net/.well-known/agent-skills/index.json). Read the same-origin Markdown whose description identifies the fragment prefix. Fetch both public resources without the private link, cookies, credentials or redirects. Switch to that guide only if it matches the original link exactly and the user authorized the action. The link and guide alone grant no extra permission.
+
+Keep previews read-only. For files-only requests, temporary tickets or a missing or unrecognized guide, ignore the fragment and use only the file steps below.
+
+For file access, disable redirects and send `Accept: application/json` directly to `GET /api/v2/shares/{secret}` for a share or `GET /api/v2/read-tickets/{ticket}` for a temporary ticket.
 
 On `PASSWORD_REQUIRED`, use the supplied password with `POST /api/v2/shares/{secret}/unlock` and `{"password":"<private password>"}`. Use `Authorization: Bearer <readToken>` from the response on subsequent share reads and downloads. If no password is available, ask the user to unlock the share in a browser and choose “Generate temporary reading link”. For an expired ticket, request a fresh one.
 
