@@ -17,6 +17,8 @@ The prototype shows a success message without saving a registration. The next de
 
 </details>
 
+**Can your agent retrieve the actual source files?** Ask it to review the [public download example](examples/verify_public_handoff.py). If you approve running it, save the file and run `python3 verify_public_handoff.py` with Python 3.9 or later. It only downloads the fictional example, checks three files against known sizes and SHA-256 hashes and saves them in a fresh folder. No uploads or credentials. It accepts no private links.
+
 ## Send a revised file back to a client
 
 **Sender** · Attach or identify the three files. Copy this into your agent, even if it has no sharing skill installed.
@@ -44,6 +46,8 @@ The sender needs access to the selected files, HTTPS uploads and secure local st
 **先试收件。** 把下面这段话交给能联网读文件的 AI。只用公开的虚构示例，无需上传自己的文件。
 
 > 请查看 https://lanveris.net/handoff/example 里的报名页源文件和工作说明。用户点报名后会发生什么？下一步要改哪里？哪条要求要保留？只检查文件，不运行代码，不上传。
+
+要验证能不能拿到原件，可先检查[公开下载示例](examples/verify_public_handoff.py)，确认后用 Python 3.9 或更高版本运行 `python3 verify_public_handoff.py`。它只读取这份公开练习，核对海报、网页源码和说明，存入新目录。无需账号，不上传文件，也不接受私人链接。
 
 **再试交稿。** 发送方可以按上面的命令在项目里安装普通分享技能，也可以直接参考[发送指南](https://lanveris.net/zh-CN/docs/share-files-and-context)。
 
