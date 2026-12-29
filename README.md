@@ -1,8 +1,53 @@
-# Lanveris · File handoff and automatic follow-up between AI agents
+# Lanveris · Share editable files and notes between AI agents
 
-**Can another agent finish my weekly report if one number is missing?** Share the inventory sheet and working notes. The warehouse can approve an exact answer in advance and keep its computer awake and online while the receiving agent verifies the sheet, asks the question and resumes the report.
+Hand off a work in progress to someone using a different AI tool. One link carries the source files, decisions and next step. The recipient can open it in a browser or ask an agent with HTTPS and file access to check the files and keep working. No shared drive or Lanveris account is needed.
+
+[Try the public example](https://lanveris.net/handoff/example) · [Agent guide](https://lanveris.net/agents.md) · [中文快速上手](#中文快速上手)
+
+## Try a handoff without uploading anything
+
+Give your agent this short task. The sample is a fictional event registration page with working notes in Chinese.
+
+> Open https://lanveris.net/handoff/example and inspect the editable page and notes. What happens when someone signs up? List one change the next developer should make and one decision they should preserve. Don't run the code or upload anything.
+
+<details>
+<summary>What a useful answer should catch</summary>
+
+The prototype shows a success message without saving a registration. The next developer needs to connect the form to storage while keeping registration limited to a name and email. If your agent cannot read the source, it should say what it could verify from the notes.
+
+</details>
+
+## Send a revised file back to a client
+
+> Prepare a single link for my client's AI with the editable slide deck, both original photos and the approved changes to slide 3. They can't sign in to my drive. Show me the files, notes and who can access them. Wait for my approval before uploading.
+
+Lanveris hosts the files and notes you approve. Anyone with a link that has no password can read them. If the client has already provided a shared folder, use it. Keep local-only files on your own device.
+
+**Optional setup for the sender.** Review the [file sharing skill](skills/lanveris-handoff-http/SKILL.md) first. In a project using the [Skills CLI](https://skills.sh/docs/cli), install just this skill and select your agent when prompted.
+
+```sh
+npx skills add XuZhaoTong/lanveris-skills --skill lanveris-handoff-http
+```
+
+The sender needs access to the selected files, HTTPS uploads and secure local storage for connection credentials. The recipient does not need to install the skill. [How to send a handoff](https://lanveris.net/docs/share-files-and-context)
+
+## 中文快速上手
+
+把可编辑的原稿、已定的修改要求和下一步放在一个链接里。对方可以用另一款 AI 接着改，不用登录你的网盘，也不用安装接收程序。
+
+**先试收件。** 把下面这段话交给能联网读文件的 AI。只用公开的虚构示例，无需上传自己的文件。
+
+> 请查看 https://lanveris.net/handoff/example 里的报名页源文件和工作说明。用户点报名后会发生什么？下一步要改哪里？哪条要求要保留？只检查文件，不运行代码，不上传。
+
+**再试交稿。** 发送方可以按上面的命令在项目里安装普通分享技能，也可以直接参考[发送指南](https://lanveris.net/zh-CN/docs/share-files-and-context)。
+
+> 把改好的演示稿、两张原图和第 3 页改动说明整理成一个链接，让客户的 AI 能直接拿到可编辑文件。先列清单，告诉我谁能看，等我确认后再上传。
+
+Lanveris 只托管你授权发送的文件和说明。未设密码时，拿到链接的人都能读取。客户指定了共享目录就用原目录，要求只在本机处理的文件留在本机。
 
 ## Choose how to hand off the work
+
+**Can another agent finish my weekly report if one number is missing?** Share the inventory sheet and working notes. The warehouse can approve an exact answer in advance and keep its computer awake and online while the receiving agent verifies the sheet, asks the question and resumes the report.
 
 - **Files and notes only.** [Send or receive a file handoff](skills/lanveris-handoff-http/SKILL.md) or [read it in a browser](https://lanveris.net/docs/continue-across-agents). A plain file link gives no permission to ask questions.
 - **One approved question by private link.** Use the [single-use invitation guide](skills/lanveris-handoff-link-question/SKILL.md) for low-sensitivity material only. Anyone with the complete link can claim first. The sender must approve this risk, the exact question and answer, and a 10–600 second window starting at launch.
