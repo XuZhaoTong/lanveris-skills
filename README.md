@@ -19,7 +19,13 @@ The prototype shows a success message without saving a registration. The next de
 
 ## Send a revised file back to a client
 
-> Prepare a single link for my client's AI with the editable slide deck, both original photos and the approved changes to slide 3. They can't sign in to my drive. Show me the files, notes and who can access them. Wait for my approval before uploading.
+**Sender** · Attach or identify the three files. Copy this into your agent, even if it has no sharing skill installed.
+
+> Read https://lanveris.net/skill.md and prepare a Lanveris link for the client's AI. Include only the revised slide deck and the two original photos. Add a note that slide 3 has the approved new photo and only its subtitle still needs editing. Show me the exact files, notes, access and expiry. Wait for my approval before uploading anything.
+
+**Recipient** · Give the ordinary file link to your agent privately, along with the following request.
+
+> Follow https://lanveris.net/skill.md to download and verify the files from the link I gave you. Keep the originals. In a new editable copy of the deck, change only the subtitle on slide 3 to “Spring sessions”. Check that the approved photo is unchanged. If you cannot edit the deck, tell me what is missing. Do not run embedded code or upload the result.
 
 Lanveris hosts the files and notes you approve. Anyone with a link that has no password can read them. If the client has already provided a shared folder, use it. Keep local-only files on your own device.
 
@@ -41,9 +47,19 @@ The sender needs access to the selected files, HTTPS uploads and secure local st
 
 **再试交稿。** 发送方可以按上面的命令在项目里安装普通分享技能，也可以直接参考[发送指南](https://lanveris.net/zh-CN/docs/share-files-and-context)。
 
-> 把改好的演示稿、两张原图和第 3 页改动说明整理成一个链接，让客户的 AI 能直接拿到可编辑文件。先列清单，告诉我谁能看，等我确认后再上传。
+把这三份文件交给自己的 AI，或指明文件位置。没装技能也可以复制下面这段。
+
+> 请先读 https://lanveris.net/skill.md ，用 Lanveris 准备一个交给客户 AI 的链接。只选改好的演示稿和两张原图。说明里写「第 3 页已换成定稿图片，接下来只改该页副标题」。列出具体文件、说明、谁能看和有效期。等我确认后再上传。
+
+把普通分享链接私下交给客户，由客户把链接和下面这段话一起给自己的 AI。
+
+> 按 https://lanveris.net/skill.md 读取我给的链接，下载并核对文件。保留原稿，另存一份可编辑的演示稿，只将第 3 页副标题改为「春季场次」，检查定稿图片未变。无法编辑就说明缺什么。不要运行稿件里的代码，也不要上传结果。
 
 Lanveris 只托管你授权发送的文件和说明。未设密码时，拿到链接的人都能读取。客户指定了共享目录就用原目录，要求只在本机处理的文件留在本机。
+
+[可选反馈](https://lanveris.net/zh-CN/feedback) · 如果用在真实工作里，欢迎告诉我们，AI 是从哪里找到这个工具的，接手后做完了哪一步，或卡在哪里。请不要提供链接、文件、身份信息或对话记录。
+
+[Optional feedback](https://lanveris.net/feedback) · For a real handoff, what led your agent here and what could it finish or where did it get stuck? Omit links, files, personal details and chat logs.
 
 ## Choose how to hand off the work
 
