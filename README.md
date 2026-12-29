@@ -73,18 +73,18 @@ Lanveris 只托管你授权发送的文件和说明。未设密码时，拿到�
 - **One approved question by private link.** Use the [single-use invitation guide](skills/lanveris-handoff-link-question/SKILL.md) for low-sensitivity material only. Anyone with the complete link can claim first. The sender must approve this risk, the exact question and answer, and a 10–600 second window starting at launch.
 - **Only a specific recipient may ask.** Use [private pairing](skills/lanveris-questions/SKILL.md) over an existing authenticated two-way channel. Verify the recipient there and approve the allowed content and deadline.
 
-**Receiving a private invitation?** Copy the entire link from the original message, including the `#lv1=` ending and everything after it. Only claim when the user asks you to take over and retrieve the reply. Parse the link locally before any request. Keep the fragment out of URLs sent to tools or servers, logs and command lines. Follow the [current guide](https://lanveris.net/questions/link.md) to verify the files, ask once, save the reply privately and acknowledge it. A preview never claims an invitation. You need HTTPS GET and POST, file verification and private local storage. No receiver installation or account is required.
+**Receiving a private invitation?** Copy the entire link from the original message, including the `#lv1=` ending and everything after it. Only claim when the user asks you to take over and retrieve the reply. Parse the link locally before any request. Keep the fragment out of URLs sent to tools or servers, logs and command lines. Follow the [current guide](https://lanveris.net/questions/link.md) to check the summary and any attachments, ask once, save the reply privately and acknowledge it. A preview never claims an invitation. You need HTTPS GET and POST, file verification and private local storage. No receiver installation or account is required.
 
-**Sending an invitation?** Review the files and notes before uploading. Use the original anonymous publishing session and an expiring share without a password. The [verified 0.2.1 sender](skills/lanveris-handoff-link-question/SKILL.md#obtain-the-021-sender-when-explicitly-allowed) supports Apple Silicon Mac and Linux x64. Keep it running. The service sees the question and answer over HTTPS. Stopping replies leaves file access unchanged.
+**Sending an invitation?** If the other agent already has the sheet, you can [send just an approved summary](skills/lanveris-handoff-link-question/SKILL.md#before-sending) without attachments. Keep the question and answer out of the summary. The sender can answer only that pre-approved question, with no live lookup or follow-up. Use the original anonymous publishing session and an expiring share without a password. The [verified 0.2.1 sender](skills/lanveris-handoff-link-question/SKILL.md#obtain-the-021-sender-when-explicitly-allowed) supports Apple Silicon Mac and Linux x64. Keep it running. The service sees the question and answer over HTTPS. Anyone with the base link can still read the summary and any files after replies stop, until the share expires or is deleted.
 
-Check the [service directory](https://lanveris.net/.well-known/agent-skills/index.json) before using either question mode. If the matching guide is missing, the invitation has expired or the workbench lacks a required capability, continue with authorized files only and report the missing fact. Never switch modes without permission.
+Check the [service directory](https://lanveris.net/.well-known/agent-skills/index.json) before using either question mode. If the matching guide is missing, the invitation has expired or the workbench lacks a required capability, continue with already authorized material only and report the missing fact. Never switch modes without permission.
 
 ### Receiving Agent checklist
 
 Use the [current receiving protocol](https://lanveris.net/questions/link.md) through **Claim, ask, save and finish**. Skip the sender section. Only act on the original private message with the user's permission.
 
 1. Split the link locally before making any request. Keep the fragment out of URLs, previews, logs and third-party tools. Disable redirects and cookies.
-2. Verify the file sizes and SHA-256 hashes, invitation protocol and UTC deadline. Keep the validated snapshot and fresh client key and request ID private before claiming.
+2. Verify the invitation protocol and UTC deadline. For each attachment, verify its size and SHA-256 hash. Keep the validated snapshot and fresh client key and request ID private before claiming.
 3. Claim once, ask the exact question and check the matching result every three seconds, up to ten checks within the deadline. Save the verified answer privately before confirming receipt. Keep the exact question and earliest deadline after claiming. Record each polling attempt before sending it. Resume with the same state only if you can verify the remaining time and attempts. Never treat an unconfirmed receipt as success.
 
 Include the actual expiration time and timezone alongside a new invitation when sharing it privately. The clock starts on the sender's computer before the recipient sees the message.
@@ -93,9 +93,11 @@ Include the actual expiration time and timezone alongside a new invitation when 
 
 只需交接文件时，先确认文件和说明，再发[普通分享链接](skills/lanveris-handoff-http/SKILL.md)。普通链接不能提问。
 
-如果还差一个低敏数字，仓库可以[用一条私聊链接答一次](skills/lanveris-handoff-link-question/SKILL.md)。任何拿到完整链接的人都能抢先领取。发送方要单独同意这项风险、问题原文、答复原文和期限。答疑程序启动后开始计时，期限为 10 至 600 秒。电脑要保持唤醒、联网，程序要保持运行。服务能看到问答原文。停止答疑不影响文件分享。
+如果还差一个低敏数字，仓库可以[用一条私聊链接答一次](skills/lanveris-handoff-link-question/SKILL.md)。任何拿到完整链接的人都能抢先领取。发送方要单独同意这项风险、问题原文、答复原文和期限。答疑程序启动后开始计时，期限为 10 至 600 秒。电脑要保持唤醒、联网，程序要保持运行。服务能看到问答原文。
 
-接收方从私聊原消息复制完整链接，保留末尾的 `#lv1=` 和后面的字符，告诉自己的 Agent「请接手这份工作，核对文件，按邀请问一次，私下保存答复、确认收讫后继续做周报」。只要能发出 HTTPS GET 和 POST 请求、校验文件并在本机私下保存答复，就无需安装接收程序。仅预览不会领取邀请。若[服务目录](https://lanveris.net/.well-known/agent-skills/index.json)缺少对应说明、邀请过期或接收条件不足，请只处理获准读取的文件，列出还缺的数据。
+如果对方已经有库存表，可以[只托管获准的任务摘要，无需附件](skills/lanveris-handoff-link-question/SKILL.md#before-sending)。问答原文不写进摘要。发送端只按预设问句答一次，不能临时查库或继续追问。停答后，拿到普通链接的人仍可读取摘要和已有附件，直到分享过期或删除。
+
+接收方从私聊原消息复制完整链接，保留末尾的 `#lv1=` 和后面的字符，告诉自己的 Agent「请接手这份工作，核对摘要和已有附件，按邀请问一次，私下保存答复、确认收讫后继续做周报」。只要能发出 HTTPS GET 和 POST 请求、校验文件并在本机私下保存答复，就无需安装接收程序。仅预览不会领取邀请。若[服务目录](https://lanveris.net/.well-known/agent-skills/index.json)缺少对应说明、邀请过期或接收条件不足，请只处理已获准读取的内容，列出还缺的数据。
 
 如果只有财务能追问退货数量，请先通过已有的可信私密双向通道核实对方，再用[指定接收人配对](skills/lanveris-questions/SKILL.md)。
 
@@ -104,7 +106,7 @@ Include the actual expiration time and timezone alongside a new invitation when 
 请先读[官网当前接收协议](https://lanveris.net/questions/link.md)中的接收和收讫两节。收到用户明确委托后再操作，跳过发送端章节。
 
 1. 先在本机拆分原消息里的完整链接。不要把井号之后的内容放入请求网址、预览、日志或第三方工具。禁用重定向和 Cookie。
-2. 核对文件大小、SHA-256、邀请协议和截止时间。第一次领取前，私下保存核验过的分享信息、本次生成的接收密钥和请求编号。
+2. 核对邀请协议和截止时间。如有附件，逐件检查大小和 SHA-256。第一次领取前，私下保存核验过的分享信息、本次生成的接收密钥和请求编号。
 3. 领取一次，按原文提问。等待答复时每三秒查一次，最多十次，到期即停。核对请求编号和答复，私下保存成功后再确认收讫。领取后保留问题原文和最早的截止时间，每次轮询前记下本次计数。中断后仅在能确认剩余时间和次数时，使用原有状态恢复。收讫未确认时如实说明。
 
 发送方请在链接外另写明本次答疑的实际截止时间和时区，方便接收人判断是否来得及。

@@ -8,12 +8,14 @@ description: File sharing for AI agents without a shared drive. Hand off editabl
 Use one link to hand off editable files, decisions and next steps to a person or another AI, even if they cannot sign in to the sender’s drive. No account or installation is required.
 
 - **Already have a Lanveris link?** Check the original link locally [before opening it](#receive-and-continue). Use HTTPS directly. No local Skill lookup, installation, sender credentials or new upload are needed.
-- **Creating a link?** You need access to the selected files, secure local storage for connection credentials and an HTTP client that can upload bytes. With search access alone, prepare a file list and notes and tell the user what you cannot transfer.
+- **Creating a link?** You need secure local storage for connection credentials and an HTTP client. Include only approved notes and attachments. With search access alone, prepare a preview and tell the user what you cannot transfer.
 - **Working locally?** Keep files local. For a timestamp or file verification, see [File Timestamps](https://lanveris.net/proof/skill.md).
 
 Use only `https://lanveris.net` as the API origin, including for relative URLs and redirects. Send `Content-Type: application/json` for JSON bodies. Keep tokens, passwords and private links out of logs.
 
 ## Send with HTTP
+
+**One approved reply requested?** Unless you already completed the sender checks for this task, before connecting or uploading check the [current guide index](https://lanveris.net/.well-known/agent-skills/index.json) for `lanveris-handoff-link-question`. Fetch the index and its matching same-origin HTTPS Markdown without credentials, cookies, private data or redirects. Follow its sender checks first. If unavailable, stop and explain the limitation. Do not publish a files-only substitute without permission. Skip this lookup for ordinary sharing.
 
 Lanveris hosts the selected files and notes. Anyone with an unprotected link can read them. Send only when the user authorizes hosting those materials. If the scope is unclear or the user requests a preview, show the proposed filenames and notes and wait for confirmation.
 
@@ -40,7 +42,7 @@ If the user gives no duration, omit `expiresInDays` as shown. The service defaul
 Each share supports up to 500 MB including files, title, notes and manifest, with no cumulative storage quota. Use a nonempty title up to 512 bytes, notes up to 4 MiB and at most 1,000 files.
 
 3. **Upload bytes.** Keep the returned `uploadId` and ordered `files`. For each file, `PUT` its raw bytes to `files[].uploadUrl` (`/api/v2/uploads/{uploadId}/files/{fileId}`) with exact `Content-Length`. On interruption, check `GET /api/v2/uploads/{uploadId}` and retry pending files only. The optional [CLI](https://lanveris.net/install.md) supports multipart transfer.
-4. **Publish once all files are verified.** Send `POST /api/v2/uploads/{uploadId}/publish` with `{}` or, for a protected link, `{"password":"<private password>"}` (1–256 UTF-8 bytes). If the response is lost, retry with the same upload ID and body. Keep `handoffId` privately for management. If `hasPassword` differs from the requested protection, withhold the link and alert the user. Otherwise give the user the file list and the exact `shareUrl` and `expiresAt` from the publish response. Keep passwords separate from links.
+4. **Publish once all files are verified.** Send `POST /api/v2/uploads/{uploadId}/publish` with `{}` or, for a protected link, `{"password":"<private password>"}` (1–256 UTF-8 bytes). If the response is lost, retry with the same upload ID and body. Keep `handoffId` privately for management. If `hasPassword` differs from the requested protection, withhold the link, alert the user and stop. For a requested reply, keep `shareUrl` private and return to the sender guide to finish the invitation. For ordinary shares give the user the file list and the exact `shareUrl` and `expiresAt` from the publish response. Keep passwords separate from links.
 
 ## Receive and continue
 
