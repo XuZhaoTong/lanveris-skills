@@ -1,6 +1,6 @@
 ---
 name: lanveris-handoff-http
-description: Hand off editable files and working notes in one link when another AI or collaborator cannot access the original drive. Send only authorized materials, or read and verify an existing Lanveris share over HTTP. 跨工作台交接源文件和修改要求，或从已有链接接手。仅在本地改稿时无需分享。
+description: File sharing for agents without a shared drive. Hand off editable files and working notes in one link, or download and verify a Lanveris share. Use for agent-to-agent handoff with explicit approval for outgoing file transfer. 跨工作台交接源文件和修改要求，或从已有链接接手。仅在本地改稿时无需分享。
 ---
 
 # Lanveris Work Sharing for agents
