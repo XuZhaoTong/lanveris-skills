@@ -138,3 +138,9 @@ For this mode the managed 0.1.0 sender requires Python 3.9+ and a verified progr
 1. 在可信对话里约定收件人代号，长度为 1 至 10 个字符，可用英文字母、数字和常用汉字。代号含连字符时，双方先确认唯一简写。单凭代号无法验证身份。
 2. 接收方在原对话回传配对回执，私钥留在本机。等发送方确认就绪，再读取原分享并按授权提问。
 3. 先停止答疑。后续还要管理文件时，请保留原连接。仅在获授权时删除分享。获准退出一次性会话时，按上方第 3 步调用退出接口，确认成功后再清除本地凭据。退出不会删除已分享的文件。
+
+## License / 许可
+
+The original code, skills and documentation in this repository are licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE). This license does not cover the hosted Lanveris service or separately distributed binaries.
+
+本仓库的原创代码、技能和文档采用 [MITNC-1.1](LICENSE) 许可。Lanveris 在线服务和单独分发的二进制文件不在此许可范围内。
